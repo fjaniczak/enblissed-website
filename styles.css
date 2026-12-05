@@ -328,3 +328,5 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:6px}
 .pricetable tbody tr:last-child th,.pricetable tbody tr:last-child td{border-bottom:0}
 .pricetable .pt-foot{margin:0;padding:12px 18px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);background:var(--bg-alt)}
 @media (max-width:560px){.pricetable th,.pricetable td{padding:10px 8px}.pricetable table{font-size:14px}.pricetable td{white-space:normal}.pricetable thead th{font-size:11px;letter-spacing:.04em}}
+
+.nap-pl{margin-top:8px}
