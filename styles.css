@@ -330,3 +330,25 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:560px){.pricetable th,.pricetable td{padding:10px 8px}.pricetable table{font-size:14px}.pricetable td{white-space:normal}.pricetable thead th{font-size:11px;letter-spacing:.04em}}
 
 .nap-pl{margin-top:8px}
+
+/* menu: Poradniki */
+.top .dd{position:relative;border:0;padding:0}
+.top .dd summary{font-family:inherit;font-size:15px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.top .dd summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);font-size:0}
+.top .dd[open] summary::after{content:"";transform:translateY(1px) rotate(-135deg)}
+.top .dd summary:hover,.top .dd[open] summary{color:var(--navy)}
+.dd-menu{position:absolute;top:calc(100% + 12px);left:-12px;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(30,81,99,.14);padding:8px;display:flex;flex-direction:column;z-index:80}
+.top nav .dd-menu a{padding:10px 12px;border-radius:9px;color:var(--fg);font-weight:600}
+.top nav .dd-menu a:hover{background:var(--bg-alt);color:var(--navy)}
+@media (max-width:480px){.top .dd summary{font-size:14px}.dd-menu{left:auto;right:-90px;min-width:230px}}
+/* pomiar przed i po */
+.ba{margin:28px 0 0}
+.ba img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.ba figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+/* pinezka na mapach pakietów */
+.plan-mapwrap{position:relative;margin:-24px -24px 6px}
+.plan-mapwrap .plan-map,.plan.feat .plan-mapwrap .plan-map{width:100%;margin:0}
+.map-pin{position:absolute;width:28px;height:40px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));pointer-events:none}
+.pin-note{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--body);margin:18px 0 0}
+.pin-note svg{flex:0 0 auto;width:18px;height:26px;margin-top:-2px}
+@media (max-width:420px){.top .brand span{display:none}}
