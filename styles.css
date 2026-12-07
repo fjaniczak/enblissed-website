@@ -348,7 +348,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:6px}
 /* pinezka na mapach pakietów */
 .plan-mapwrap{position:relative;margin:-24px -24px 6px}
 .plan-mapwrap .plan-map,.plan.feat .plan-mapwrap .plan-map{width:100%;margin:0}
-.map-pin{position:absolute;width:28px;height:40px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));pointer-events:none}
+.map-pin{position:absolute;width:40px;height:57px;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));pointer-events:none}
 .pin-note{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--body);margin:18px 0 0}
-.pin-note svg{flex:0 0 auto;width:18px;height:26px;margin-top:-2px}
+.pin-note svg{flex:0 0 auto;width:22px;height:31px;margin-top:-4px}
 @media (max-width:420px){.top .brand span{display:none}}
