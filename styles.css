@@ -352,3 +352,5 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:6px}
 .pin-note{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--body);margin:18px 0 0}
 .pin-note svg{flex:0 0 auto;width:22px;height:31px;margin-top:-4px}
 @media (max-width:420px){.top .brand span{display:none}}
+/* cytat / wzór wiadomości */
+.quote-box{margin:16px 0;padding:18px 22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;font-size:17px;line-height:1.6;color:var(--fg)}
