@@ -354,3 +354,11 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:420px){.top .brand span{display:none}}
 /* cytat / wzór wiadomości */
 .quote-box{margin:16px 0;padding:18px 22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;font-size:17px;line-height:1.6;color:var(--fg)}
+/* tabela danych na podstronach */
+.tablewrap{overflow-x:auto;margin:8px 0 8px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.data{width:100%;border-collapse:collapse;font-size:16px}
+.data th,.data td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.data thead th{font-family:var(--head);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.data tbody tr:last-child td{border-bottom:0}
+.data td strong{color:var(--green-d)}
+@media (max-width:560px){.data{font-size:14px}.data th,.data td{padding:10px 8px}.data thead th{font-size:11px}}
