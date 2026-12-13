@@ -410,3 +410,8 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:6px}
 .jt-band strong{font-size:22px}
 .jt-band span{font-size:18px}
 @media (max-width:600px){.jt-col h3,.jt-head h3{font-size:26px}.jt-kicker{font-size:17px}.jt-band strong{font-size:19px}.jt-band span{font-size:16.5px}}
+/* nagłówek nad pomiarem przed/po (13.12) */
+.ba-head{margin:56px 0 0;max-width:760px;scroll-margin-top:90px}
+.ba-head h3{font-family:var(--head);font-size:28px;color:var(--navy);margin:0 0 10px}
+.ba-head p{margin:0;line-height:1.6}
+.ba-head + .ba{margin-top:22px}
