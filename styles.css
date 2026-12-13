@@ -399,3 +399,14 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:6px}
 .jt-band a{color:inherit}
 @media (max-width:900px){.jt{grid-template-columns:1fr 1fr}.jt-3{grid-column:1/-1}}
 @media (max-width:600px){.jt{grid-template-columns:1fr}.jt-col{padding:34px 22px}.jt-n{font-size:54px}.jt-days{grid-template-columns:1fr;gap:26px}.jt-d{font-size:52px}.jt-band-in{flex-direction:column}.jt-band .r{text-align:left}}
+
+/* Jak to działa v2: poprawki 13.12 */
+.jt-sec h2{font-size:clamp(34px,4.4vw,52px)}
+.jt-col h3{font-size:32px}
+.jt-head h3{font-size:32px}
+.jt-free{display:inline-block;background:#F4B42B;color:#173a33;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.jt-kicker{font-size:20px;letter-spacing:.14em}
+.jt-d span{font-size:20px;color:#F2AE16}
+.jt-band strong{font-size:22px}
+.jt-band span{font-size:18px}
+@media (max-width:600px){.jt-col h3,.jt-head h3{font-size:26px}.jt-kicker{font-size:17px}.jt-band strong{font-size:19px}.jt-band span{font-size:16.5px}}
