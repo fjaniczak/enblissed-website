@@ -4,6 +4,7 @@
   var AW = 'AW-18459692772';
   var LABEL_WA = 'AW-18459692772/U9ztCPz1kc0dEOSdouJE';   // Kontakt WhatsApp (klik)
   var LABEL_TEL = 'AW-18459692772/2YuECP_1kc0dEOSdouJE';  // Kontakt telefon (klik)
+  var LABEL_FORM = 'AW-18459692772/mL9ZCJa9os0dEOSdouJE'; // Formularz check (dziekuje)
   var KEY = 'enb_consent_v1';
 
   window.dataLayer = window.dataLayer || [];
@@ -21,6 +22,7 @@
     document.head.appendChild(s);
     gtag('js', new Date());
     gtag('config', AW);
+    if (location.pathname.indexOf('/check/dziekuje') === 0) gtag('event', 'conversion', { send_to: LABEL_FORM });
   }
 
   function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
