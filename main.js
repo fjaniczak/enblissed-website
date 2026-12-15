@@ -1,3 +1,6 @@
+/* Baner zgody + tag Google Ads: consent.js */
+(function () { var s = document.createElement("script"); s.src = "/consent.js"; document.head.appendChild(s); })();
+
 /* Enblissed: kilka żywych elementów strony głównej. Bez bibliotek i bez połączeń na zewnątrz.
    1) sekcje wjeżdżają przy przewijaniu, 2) paski wykresu rosną, gdy są widoczne,
    3) zakładki wykresu (remonty / tłumaczenia), 4) pływający przycisk WhatsApp po zjechaniu z hero. */
