@@ -44,4 +44,19 @@
       fab.classList.toggle('show', !es[0].isIntersecting);
     }, { threshold: 0 }).observe(hero);
   }
+
+  /* mapa z profilu Google: iframe dopiero po kliknięciu (bez zgody nic nie idzie do Google) */
+  d.querySelectorAll('.gmap').forEach(function (box) {
+    var b = box.querySelector('.gmap-btn');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var f = d.createElement('iframe');
+      f.src = box.getAttribute('data-src');
+      f.title = 'Enblissed, Google Maps';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.className = 'map';
+      box.replaceChild(f, b);
+    });
+  });
 })();
