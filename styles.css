@@ -130,7 +130,7 @@ section.alt .box{background:#fff;border:1px solid var(--line)}
 @media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
 .plan{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px}
 .plan.feat{border:2px solid var(--navy);position:relative}
-.plan.feat::before{content:attr(data-badge);position:absolute;top:-13px;left:22px;background:var(--navy);color:#fff;font-family:var(--head);font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px}
+.plan.feat::before{content:attr(data-badge);position:absolute;top:-13px;left:22px;background:var(--navy);color:#fff;font-family:var(--head);font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;z-index:3;line-height:1.4;white-space:nowrap;box-shadow:0 4px 12px rgba(30,81,99,.18)}
 .plan .name{font-family:var(--head);font-size:26px;font-weight:800;color:var(--navy);margin:0}
 .plan .tag{color:var(--green-d);font-weight:600;font-size:14px;margin:0}
 .plan .price{font-family:var(--head);font-size:34px;font-weight:800;margin:4px 0 0;line-height:1.1}
