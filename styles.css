@@ -31,11 +31,8 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .narrow{max-width:760px}
 
 /* pasek w trzech kolorach, jak w booklecie */
-.stripe{display:flex;height:8px}
-.stripe span{flex:1}
-.stripe span:nth-child(1){background:var(--navy)}
-.stripe span:nth-child(2){background:var(--blue)}
-.stripe span:nth-child(3){background:var(--green)}
+.stripe{display:block;height:6px;background:linear-gradient(90deg,#1E5163 0%,#4FB39A 38%,#F2B04A 72%,#D9683C 100%)}
+.stripe span{display:none}
 
 /* nagłówek */
 .top{border-bottom:1px solid var(--line);background:var(--bg)}
