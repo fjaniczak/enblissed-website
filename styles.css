@@ -138,6 +138,7 @@ section.alt .box{background:#fff;border:1px solid var(--line)}
 .plan ul{margin:0;padding-left:18px;color:var(--fg);font-size:15.5px}
 .plan li{margin-bottom:4px}
 .plan .g{background:var(--green-bg);border:1px solid var(--green-chip);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:auto}
+.plan .g .g-ai{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--green-chip)}
 .note{font-size:14px;color:var(--mute);margin-top:16px}
 
 /* o mnie */
