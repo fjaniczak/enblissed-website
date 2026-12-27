@@ -199,6 +199,19 @@
             <label for="strona">Strona internetowa <span class="opt">(jeśli masz)</span></label>
             <input id="strona" name="strona" type="text" placeholder="np. mojafirma.nl">
 
+            <label for="skad">Skąd o&nbsp;mnie wiesz? <span class="opt">(opcjonalnie)</span></label>
+            <select id="skad" name="skad">
+              <option value="">Wybierz…</option>
+              <option>Google: wyszukiwarka albo Mapy</option>
+              <option>ChatGPT, Gemini albo inny czat AI</option>
+              <option>Polecenie znajomego albo klienta</option>
+              <option>Zadzwoniłem / napisałem do Ciebie</option>
+              <option>Film od Ciebie (Loom)</option>
+              <option>LinkedIn</option>
+              <option>Facebook albo Instagram</option>
+              <option>Inne</option>
+            </select>
+
             <!-- pułapka na boty: ludzie tego pola nie widzą -->
             <div class="hp" aria-hidden="true">
               <label for="www">Nie wypełniaj</label>
@@ -323,7 +336,9 @@
     data.append('zgoda_wideo', document.getElementById('zgoda_wideo').checked ? 'tak' : 'nie');
     data.append('zgoda_tekst', document.getElementById('zgoda_kontakt').parentElement.innerText.trim());
     data.append('zgoda_wersja', CONSENT_VERSION);
-    data.append('zrodlo', new URLSearchParams(location.search).get('src') || document.referrer || 'bezposrednio');
+    const skad = document.getElementById('skad').value;
+    data.append('zrodlo', (new URLSearchParams(location.search).get('src') || document.referrer || 'bezposrednio') + (skad ? ' | odpowiedź: ' + skad : ''));
+    data.append('skad', skad);
     data.append('strona_url', location.href);
 
     btn.disabled = true; btn.textContent = 'Wysyłam…';
