@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darmowy check widoczności w Google | Enblissed</title>
-<meta name="description" content="Sprawdzę, jak Twoja firma remontowa wypada w Google Maps w Twoim mieście. Za darmo, po polsku, w 2 dni robocze.">
+<meta name="description" content="Sprawdzę, jak Twoja firma wypada w Mapach Google w Twoim mieście, w Polsce albo w Holandii. Za darmo, w 2 dni robocze.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
@@ -41,7 +41,7 @@
   a{color:var(--brand)}
   .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 
-  .topbar{height:8px;background:linear-gradient(90deg,#1E5163 0 40%,#2E74A8 40% 70%,#4FB39A 70%)}
+  .topbar{height:8px;background:linear-gradient(90deg,#1E5163 0%,#4FB39A 38%,#F2B04A 72%,#D9683C 100%)}
   header.top{padding:18px 0}
   header.top .wrap{display:flex;justify-content:space-between;align-items:center}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#101010;font-family:'Familjen Grotesk',sans-serif;font-weight:800;letter-spacing:.14em;font-size:17px}
@@ -113,10 +113,27 @@
     .row2,.facts{grid-template-columns:1fr}
     .card{padding:18px}
   }
+
+  /* wybór kraju */
+  body[data-kraj=""] .po-wyborze{display:none}
+  body:not([data-kraj=""]) .wybor{display:none}
+  body[data-kraj=pl] .only-nl,body[data-kraj=nl] .only-pl{display:none}
+  .wybor{padding:40px 0 56px;text-align:center}
+  .wybor h1{font-size:42px;max-width:760px;margin:0 auto 10px}
+  .wybor .lead{max-width:620px;margin:0 auto 30px}
+  .kraje{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto}
+  .kraj{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;width:100%;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:28px 20px;cursor:pointer;font:inherit;text-align:center;box-shadow:0 10px 30px rgba(29,36,51,.06);transition:border-color .15s,transform .15s}
+  .kraj:hover,.kraj:focus-visible{border-color:var(--brand);transform:translateY(-2px);filter:none}
+  .kraj svg{width:56px;height:38px;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+  .kraj b{font-size:24px;font-family:'Familjen Grotesk',sans-serif}
+  .kraj span{font-size:14px;color:var(--muted)}
+  .zmien{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .zmien button{all:unset;color:var(--brand);text-decoration:underline;cursor:pointer}
+  @media (max-width:640px){.kraje{grid-template-columns:1fr}.wybor h1{font-size:30px}}
 </style>
 <script src="/consent.js"></script>
 </head>
-<body>
+<body data-kraj="">
 <div class="topbar"></div>
 
 <header class="top">
@@ -127,18 +144,42 @@
 </header>
 
 <main>
+  <section class="wybor">
+    <div class="wrap">
+      <span class="eyebrow">Darmowy check widoczności w&nbsp;Mapach Google</span>
+      <h1>Chcę więcej klientów z&nbsp;Map Google w…</h1>
+      <p class="lead">Wybierz kraj, w&nbsp;którym pracujesz. Pokażę Ci formularz pod Twój rynek</p>
+      <div class="kraje">
+        <button type="button" class="kraj" data-wybierz="pl"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="1" fill="#fff"/><rect y="1" width="3" height="1" fill="#DC143C"/></svg><b>Polsce</b><span>Lokalne firmy: gabinety, beauty, kancelarie, kursy, remonty i&nbsp;inne</span></button>
+        <button type="button" class="kraj" data-wybierz="nl"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height=".667" fill="#AE1C28"/><rect y=".667" width="3" height=".667" fill="#fff"/><rect y="1.333" width="3" height=".667" fill="#21468B"/></svg><b>Holandii</b><span>Polskie firmy w&nbsp;NL: remonty, gabinety, kancelarie, beauty i&nbsp;inne</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="po-wyborze">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Dla polskich firm remontowych w&nbsp;NL</span>
-        <h1>Sprawdź, czy Holender, który szuka fachowca w&nbsp;Twoim mieście, <em>znajdzie Ciebie</em></h1>
-        <p class="lead">Wpisuję w&nbsp;Google to, co wpisują Twoi klienci, na przykład „badkamer renovatie Dordrecht”. Pokazuję Ci, kto jest na mapie, ile ma opinii i&nbsp;co możesz zrobić, żeby trafiać do większych zleceń bliżej domu. Za darmo, po polsku, w&nbsp;ciągu 2 dni roboczych</p>
-
+        <p class="zmien">Rynek: <b class="only-pl">Polska</b><b class="only-nl">Holandia</b> · <button type="button" id="zmienKraj">zmień</button></p>
+        <div class="only-nl">
+        <span class="eyebrow">Dla polskich firm w&nbsp;Holandii</span>
+        <h1>Sprawdź, czy Holender, który szuka usługi w&nbsp;Twoim mieście, <em>znajdzie Ciebie</em></h1>
+        <p class="lead">Wpisuję w&nbsp;Google to, co wpisują Twoi klienci, na przykład „badkamer renovatie Dordrecht” albo „tandarts Utrecht”. Pokazuję Ci, kto jest na mapie, ile ma opinii i&nbsp;co możesz zrobić, żeby klienci z&nbsp;okolicy dzwonili do Ciebie. Za darmo, po polsku, w&nbsp;ciągu 2 dni roboczych</p>
         <div class="facts">
           <div class="fact"><b>650 → 6</b><span>Haarlem: tyle firm remontowych jest w&nbsp;KvK i&nbsp;mniej więcej tyle widać na mapie Google</span></div>
           <div class="fact"><b>3 miejsca</b><span>tyle firm Google pokazuje na mapie, zanim klient w&nbsp;ogóle zacznie przewijać</span></div>
         </div>
         <p class="src">Liczby z&nbsp;Haarlemu: moje pomiary (klusbedrijf-nu.nl i&nbsp;Google Maps), wrzesień 2026</p>
+        </div>
+        <div class="only-pl">
+        <span class="eyebrow">Dla lokalnych firm w&nbsp;Polsce</span>
+        <h1>Sprawdź, czy klient z&nbsp;Twojej okolicy <em>znajdzie Cię w&nbsp;Mapach Google</em></h1>
+        <p class="lead">Wpisuję w&nbsp;Google to, co wpisują Twoi klienci, na przykład „dentysta Gliwice”. Pokazuję Ci, kto jest na mapie, ile ma opinii i&nbsp;co możesz zrobić, żeby dzwonili do Ciebie, a&nbsp;nie do konkurencji. Za darmo, w&nbsp;ciągu 2 dni roboczych</p>
+        <div class="facts">
+          <div class="fact"><b>3 miejsca</b><span>tyle firm Google pokazuje na mapie, zanim klient w&nbsp;ogóle zacznie przewijać</span></div>
+          <div class="fact"><b>169 punktów</b><span>w&nbsp;tylu miejscach Twojego miasta sprawdzam, gdzie jesteś na mapie</span></div>
+        </div>
+        </div>
       </div>
 
       <div class="card" id="formularz">
@@ -152,37 +193,65 @@
                 <input id="imie" name="imie" type="text" autocomplete="given-name" required>
               </div>
               <div>
-                <label for="miasto">Miasto zleceń</label>
+                <label for="miasto">Twoje miasto</label>
                 <input id="miasto" name="miasto" type="text" placeholder="np. Delft" required>
               </div>
             </div>
 
-            <label for="firma">Nazwa firmy <span class="opt">(tak jak w&nbsp;KvK albo w&nbsp;Google)</span></label>
+            <label for="firma">Nazwa firmy <span class="opt only-nl">(tak jak w&nbsp;KvK albo w&nbsp;Google)</span><span class="opt only-pl">(tak jak w&nbsp;Google albo w&nbsp;CEIDG)</span></label>
             <input id="firma" name="firma" type="text" required>
 
-            <label for="fach">Czym się głównie zajmujesz?</label>
-            <select id="fach" name="fach" required>
+            <label for="fach_nl" class="only-nl">Czym się głównie zajmujesz?</label>
+            <select id="fach_nl" class="only-nl">
               <option value="">Wybierz…</option>
-              <option>Remonty ogólne (klus)</option>
-              <option>Łazienki i&nbsp;kuchnie</option>
-              <option>Płytki</option>
-              <option>Tynki / szpachlowanie</option>
-              <option>Malowanie</option>
-              <option>Stolarka, okna, drzwi</option>
-              <option>Hydraulika / instalacje</option>
-              <option>Elektryka</option>
-              <option>Podłogi</option>
-              <option>Dachy / elewacje</option>
-              <option>Inne</option>
+              <optgroup label="Remonty i&nbsp;budowa">
+                <option>Remonty ogólne (klus)</option>
+                <option>Łazienki i&nbsp;kuchnie</option>
+                <option>Płytki</option>
+                <option>Tynki / szpachlowanie</option>
+                <option>Malowanie</option>
+                <option>Stolarka, okna, drzwi</option>
+                <option>Hydraulika / instalacje</option>
+                <option>Elektryka</option>
+                <option>Podłogi</option>
+                <option>Dachy / elewacje</option>
+              </optgroup>
+              <optgroup label="Inne usługi">
+                <option>Gabinet / klinika (dentysta, fizjo, weterynarz)</option>
+                <option>Beauty (fryzjer, kosmetyczka)</option>
+                <option>Kancelaria / biuro rachunkowe</option>
+                <option>Szkoła / kursy</option>
+                <option>Gastronomia</option>
+                <option>Warsztat / auto</option>
+                <option>Inne usługi lokalne</option>
+              </optgroup>
+            </select>
+            <label for="fach_pl" class="only-pl">Czym się głównie zajmujesz?</label>
+            <select id="fach_pl" class="only-pl">
+              <option value="">Wybierz…</option>
+              <option>Gabinet / klinika (dentysta, fizjo, weterynarz)</option>
+              <option>Beauty (fryzjer, kosmetyczka)</option>
+              <option>Kancelaria / biuro rachunkowe</option>
+              <option>Szkoła / kursy</option>
+              <option>Remonty / budowlanka</option>
+              <option>Gastronomia</option>
+              <option>Warsztat / auto</option>
+              <option>Inne usługi lokalne</option>
             </select>
 
             <label>Co jest dla Ciebie najważniejsze? <span class="opt">(możesz zaznaczyć kilka)</span></label>
-            <div class="chips">
+            <div class="chips only-nl">
               <label><input type="checkbox" name="cel" value="Większe zlecenia">Większe zlecenia</label>
               <label><input type="checkbox" name="cel" value="Bliżej domu">Bliżej domu</label>
               <label><input type="checkbox" name="cel" value="Holenderscy klienci prywatni">Holenderscy klienci prywatni</label>
-              <label><input type="checkbox" name="cel" value="Mniej płacenia za Werkspot/Marktplaats">Mniej płacenia za Werkspot / Marktplaats</label>
-              <label><input type="checkbox" name="cel" value="Więcej zleceń">Więcej zleceń</label>
+              <label><input type="checkbox" name="cel" value="Mniej płacenia za portale">Mniej płacenia za portale (Werkspot, Treatwell i&nbsp;inne)</label>
+              <label><input type="checkbox" name="cel" value="Więcej telefonów">Więcej telefonów</label>
+            </div>
+            <div class="chips only-pl">
+              <label><input type="checkbox" name="cel" value="Więcej telefonów">Więcej telefonów</label>
+              <label><input type="checkbox" name="cel" value="Wyżej w Mapach w moim mieście">Wyżej w&nbsp;Mapach w&nbsp;moim mieście</label>
+              <label><input type="checkbox" name="cel" value="Więcej opinii">Więcej opinii</label>
+              <label><input type="checkbox" name="cel" value="Mniej płacenia za reklamy i portale">Mniej płacenia za reklamy i&nbsp;portale</label>
             </div>
 
             <div class="row2">
@@ -246,7 +315,7 @@
     <div class="wrap">
       <h2>Jak to działa</h2>
       <div class="steps">
-        <div class="step"><span class="n">1</span><h3>Zgłaszasz firmę</h3><p>Nazwa, miasto i&nbsp;fach. Tyle mi wystarczy</p></div>
+        <div class="step"><span class="n">1</span><h3>Zgłaszasz firmę</h3><p>Nazwa, miasto i&nbsp;branża. Tyle mi wystarczy</p></div>
         <div class="step"><span class="n">2</span><h3>Sprawdzam Google</h3><p>Wpisuję frazy, których używają Twoi klienci, i&nbsp;porównuję Cię z&nbsp;trzema firmami z&nbsp;mapy</p></div>
         <div class="step"><span class="n">3</span><h3>Dostajesz wyniki</h3><p>Krótki raport po polsku i&nbsp;rozmowa na 10 minut, jeśli chcesz coś z&nbsp;tym zrobić</p></div>
       </div>
@@ -257,11 +326,12 @@
     <div class="wrap">
       <h2>Co znajdziesz w&nbsp;checku</h2>
       <ul class="list">
-        <li>Na którym miejscu jesteś w&nbsp;Google Maps dla 2–3 fraz z&nbsp;Twojego fachu i&nbsp;miasta</li>
+        <li>Na którym miejscu jesteś w&nbsp;Google Maps dla 2–3 fraz z&nbsp;Twojej branży i&nbsp;miasta</li>
         <li>Ile opinii mają firmy z&nbsp;pierwszej trójki i&nbsp;ile brakuje Tobie</li>
         <li>Czy Twoja wizytówka ma właściwą kategorię (to częsty i&nbsp;darmowy do naprawy błąd)</li>
         <li>Czy Google widzi Twój adres i&nbsp;stronę, czy się w&nbsp;nich gubi</li>
-        <li>Które frazy prowadzą do większych zleceń, na przykład łazienki zamiast drobnych napraw</li>
+        <li class="only-nl">Które frazy prowadzą do większych zleceń, na przykład łazienki zamiast drobnych napraw</li>
+        <li class="only-pl">Które frazy przynoszą klientów, a&nbsp;które tylko przypadkowe wejścia</li>
         <li>2–3 konkretne rzeczy do poprawy, które możesz zrobić sam</li>
       </ul>
     </div>
@@ -273,7 +343,8 @@
         <img class="avatar" src="/filip.jpg" alt="Filip Janiczak" width="72" height="72" style="object-fit:cover">
         <div>
           <p><b>Filip Janiczak, Enblissed</b></p>
-          <p>Jestem Polakiem, mieszkam w&nbsp;Utrechcie. Od sierpnia przebadałem rynek remontowy w&nbsp;kilkunastu miastach Randstadu: Dordrecht, Delft, Haarlem, Zeist, Schiedam i&nbsp;innych. Pomagam polskim fachowcom pokazać się holenderskim klientom w&nbsp;Google, żeby mniej zależeli od Werkspota i&nbsp;poczty pantoflowej</p>
+          <p class="only-nl">Jestem Polakiem, mieszkam w&nbsp;Utrechcie. Od sierpnia przebadałem rynek usług w&nbsp;kilkunastu miastach Randstadu: Dordrecht, Delft, Haarlem, Zeist, Schiedam i&nbsp;innych. Pomagam polskim firmom pokazać się holenderskim klientom w&nbsp;Google, żeby mniej zależały od portali i&nbsp;poczty pantoflowej</p>
+          <p class="only-pl">Jestem z&nbsp;Gliwic, dziś mieszkam w&nbsp;Utrechcie. Mierzę, jak firmy wyglądają na mapie Google w&nbsp;swoim mieście, i&nbsp;poprawiam ich wizytówki. Pracuję sam, więc rozmawiasz z&nbsp;osobą, która robi Twój profil</p>
         </div>
       </div>
     </div>
@@ -284,8 +355,8 @@
       <h2>Pytania</h2>
       <details><summary>Czy to naprawdę za darmo?</summary><p>Tak. Check nic nie kosztuje i&nbsp;niczego nie podpisujesz. Jeśli po rozmowie zechcesz, żebym poprawił Twoją widoczność, dostaniesz ofertę na piśmie. Jeśli nie, raport zostaje u&nbsp;Ciebie</p></details>
       <details><summary>Nie mam strony internetowej. Czy to ma sens?</summary><p>Tak. Wizytówka Google działa bez strony, a&nbsp;check pokaże Ci, czy w&nbsp;Twoim mieście strona jest w&nbsp;ogóle potrzebna na start</p></details>
-      <details><summary>Mam dużo pracy. Po co mi to?</summary><p>Żeby wybierać zlecenia. Kiedy klienci znajdują Cię sami, możesz brać większe prace, bliżej domu i&nbsp;w&nbsp;lepszej cenie, zamiast łapać, co popadnie</p></details>
-      <details><summary>Czy muszę mówić po niderlandzku?</summary><p>Nie. Rozmawiamy po polsku. Teksty dla holenderskich klientów przygotowuję po niderlandzku i&nbsp;sprawdza je native speaker</p></details>
+      <details><summary>Mam dużo pracy. Po co mi to?</summary><p>Żeby wybierać klientów. Kiedy znajdują Cię sami, możesz brać lepsze zlecenia, bliżej i&nbsp;w&nbsp;lepszej cenie, zamiast łapać, co popadnie</p></details>
+      <details class="only-nl"><summary>Czy muszę mówić po niderlandzku?</summary><p>Nie. Rozmawiamy po polsku. Teksty dla holenderskich klientów przygotowuję po niderlandzku i&nbsp;sprawdza je native speaker</p></details>
     </div>
   </section>
 
@@ -295,6 +366,7 @@
       <p class="src" style="font-size:14px">Administratorem danych jest Enblissed, Filip Janiczak, kontakt: <a href="mailto:filip@enblissed.com">filip@enblissed.com</a>. Dane z&nbsp;formularza wykorzystuję wyłącznie do przygotowania checka i&nbsp;do kontaktu w&nbsp;tej sprawie, na podstawie Twojej zgody (art. 6 ust. 1 lit. a&nbsp;RODO / AVG). Przechowuję je do 12 miesięcy albo krócej, jeśli poprosisz o&nbsp;usunięcie. Masz prawo do wglądu, poprawienia i&nbsp;usunięcia danych oraz do wycofania zgody w&nbsp;każdej chwili, wystarczy e-mail. Nie sprzedaję i&nbsp;nie przekazuję danych dalej</p>
     </div>
   </section>
+  </div>
 </main>
 
 <footer>
@@ -307,6 +379,34 @@
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbzHW3hHFI72W9Aj0UphEmj7qHtbVRS-RLSJwvszJSi0K6redcf0bComJBi0RgDsI2bbJw/exec";
   const CONSENT_VERSION = "kontakt-v1-2026-11";
 
+  // Wybór kraju: z adresu (?kraj=pl / nl), z reklamy (src=gads-pl → PL, inne gads → NL), ze strony NL, z pamięci przeglądarki
+  let kraj = '';
+  const PH = {pl:{miasto:'np. Gliwice',telefon:'np. 600 123 456',strona:'np. mojafirma.pl'}, nl:{miasto:'np. Delft',telefon:'06…',strona:'np. mojafirma.nl'}};
+  function ustawKraj(k, przewin){
+    kraj = k; document.body.dataset.kraj = k;
+    for (const id in PH[k]) document.getElementById(id).placeholder = PH[k][id];
+    try{ localStorage.setItem('enb_kraj', k); }catch(e){}
+    const q = new URLSearchParams(location.search); q.set('kraj', k);
+    history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    if (przewin) window.scrollTo({top:0});
+  }
+  (function(){
+    const q = new URLSearchParams(location.search);
+    let k = (q.get('kraj')||'').toLowerCase();
+    const src = (q.get('src')||'').toLowerCase();
+    if (!k && src.startsWith('gads-pl')) k = 'pl';
+    else if (!k && src.startsWith('gads')) k = 'nl';
+    if (!k && /enblissed\.com\/(breda|branze|en)\b/.test(document.referrer)) k = 'nl';
+    if (!k){ try{ k = localStorage.getItem('enb_kraj') || ''; }catch(e){} }
+    if (k === 'pl' || k === 'nl') ustawKraj(k, false);
+  })();
+  document.querySelectorAll('[data-wybierz]').forEach(b => b.addEventListener('click', () => ustawKraj(b.dataset.wybierz, true)));
+  document.getElementById('zmienKraj').addEventListener('click', () => {
+    kraj = ''; document.body.dataset.kraj = '';
+    try{ localStorage.removeItem('enb_kraj'); }catch(e){}
+    window.scrollTo({top:0});
+  });
+
   const form = document.getElementById('checkForm');
   const btn = document.getElementById('sendBtn');
   const err = document.getElementById('err');
@@ -317,7 +417,8 @@
     e.preventDefault();
     err.style.display = 'none';
 
-    const required = ['imie','miasto','firma','fach','telefon'];
+    const fachId = 'fach_' + (kraj || 'nl');
+    const required = ['imie','miasto','firma',fachId,'telefon'];
     for (const id of required){
       const el = document.getElementById(id);
       if (!el.value.trim()){ el.focus(); return showErr('Uzupełnij, proszę, wszystkie wymagane pola.'); }
@@ -330,14 +431,16 @@
     if (document.getElementById('www').value){ return; } // bot
 
     const data = new URLSearchParams();
-    ['imie','miasto','firma','fach','telefon','email','strona'].forEach(id => data.append(id, document.getElementById(id).value.trim()));
-    data.append('cel', [...form.querySelectorAll('input[name=cel]:checked')].map(c => c.value).join('; '));
+    ['imie','miasto','firma','telefon','email','strona'].forEach(id => data.append(id, document.getElementById(id).value.trim()));
+    data.append('fach', document.getElementById(fachId).value);
+    data.append('kraj', (kraj||'nl').toUpperCase());
+    data.append('cel', [...form.querySelectorAll('.chips.only-' + (kraj||'nl') + ' input[name=cel]:checked')].map(c => c.value).join('; '));
     data.append('zgoda_kontakt', 'tak');
     data.append('zgoda_wideo', document.getElementById('zgoda_wideo').checked ? 'tak' : 'nie');
     data.append('zgoda_tekst', document.getElementById('zgoda_kontakt').parentElement.innerText.trim());
     data.append('zgoda_wersja', CONSENT_VERSION);
     const skad = document.getElementById('skad').value;
-    data.append('zrodlo', (new URLSearchParams(location.search).get('src') || document.referrer || 'bezposrednio') + (skad ? ' | odpowiedź: ' + skad : ''));
+    data.append('zrodlo', (kraj||'nl').toUpperCase() + ' | ' + (new URLSearchParams(location.search).get('src') || document.referrer || 'bezposrednio') + (skad ? ' | odpowiedź: ' + skad : ''));
     data.append('skad', skad);
     data.append('strona_url', location.href);
 
