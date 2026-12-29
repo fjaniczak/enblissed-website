@@ -1,11 +1,12 @@
-/* Enblissed: zgoda na cookies + tag Google Ads + pomiar kliknięć w WhatsApp i telefon.
+/* Enblissed: zgoda na cookies + Google Analytics 4 + tag Google Ads + pomiar kliknięć w WhatsApp i telefon.
    Tag Google ładuje się dopiero po kliknięciu "Akceptuję" (bez zgody nic nie trafia do Google). */
 (function () {
+  var GA = 'G-XXXXXXXXXX';       // Google Analytics 4 (strumień enblissed.com) – UZUPEŁNIĆ
   var AW = 'AW-18459692772';
   var LABEL_WA = 'AW-18459692772/U9ztCPz1kc0dEOSdouJE';   // Kontakt WhatsApp (klik)
   var LABEL_TEL = 'AW-18459692772/2YuECP_1kc0dEOSdouJE';  // Kontakt telefon (klik)
   var LABEL_FORM = 'AW-18459692772/mL9ZCJa9os0dEOSdouJE'; // Formularz check (dziekuje)
-  var KEY = 'enb_consent_v1';
+  var KEY = 'enb_consent_v2';    // v2: zgoda obejmuje też Google Analytics, więc baner pokazuje się ponownie
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -16,13 +17,17 @@
   var loaded = false;
   function loadTag() {
     if (loaded) return; loaded = true;
-    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + AW;
     document.head.appendChild(s);
     gtag('js', new Date());
+    if (GA.indexOf('XXXX') < 0) gtag('config', GA);
     gtag('config', AW);
-    if (location.pathname.indexOf('/check/dziekuje') === 0) gtag('event', 'conversion', { send_to: LABEL_FORM });
+    if (location.pathname.indexOf('/check/dziekuje') === 0) {
+      gtag('event', 'conversion', { send_to: LABEL_FORM });
+      gtag('event', 'generate_lead', { form_name: 'check', lead_source: new URLSearchParams(location.search).get('src') || '(brak)' });
+    }
   }
 
   function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -30,10 +35,10 @@
 
   var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
   var T = en ? {
-    text: 'I use Google Ads cookies to see which ads bring calls and WhatsApp messages. Nothing is sent to Google unless you agree.',
+    text: 'I use Google Analytics and Google Ads cookies to see where visitors come from and which ads bring calls and WhatsApp messages. Nothing is sent to Google unless you agree.',
     yes: 'Accept', no: 'Decline'
   } : {
-    text: 'Używam plików cookies Google Ads, żeby wiedzieć, które reklamy przynoszą telefony i wiadomości na WhatsApp. Bez Twojej zgody nic nie trafia do Google.',
+    text: 'Używam plików cookies Google Analytics i Google Ads, żeby wiedzieć, skąd przychodzą odwiedzający i które reklamy przynoszą telefony i wiadomości na WhatsApp. Bez Twojej zgody nic nie trafia do Google.',
     yes: 'Akceptuję', no: 'Odrzucam'
   };
 
@@ -73,8 +78,8 @@
     var a = e.target.closest('a[href]');
     if (!a) return;
     var h = a.getAttribute('href') || '';
-    if (/wa\.me|whatsapp/i.test(h)) gtag('event', 'conversion', { send_to: LABEL_WA, transport_type: 'beacon' });
-    else if (/^tel:/i.test(h)) gtag('event', 'conversion', { send_to: LABEL_TEL, transport_type: 'beacon' });
+    if (/wa\.me|whatsapp/i.test(h)) { gtag('event', 'conversion', { send_to: LABEL_WA, transport_type: 'beacon' }); gtag('event', 'contact_click', { method: 'whatsapp', transport_type: 'beacon' }); }
+    else if (/^tel:/i.test(h)) { gtag('event', 'conversion', { send_to: LABEL_TEL, transport_type: 'beacon' }); gtag('event', 'contact_click', { method: 'phone', transport_type: 'beacon' }); }
   }, true);
 
   function start() {
