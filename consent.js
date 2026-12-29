@@ -1,7 +1,7 @@
 /* Enblissed: zgoda na cookies + Google Analytics 4 + tag Google Ads + pomiar kliknięć w WhatsApp i telefon.
    Tag Google ładuje się dopiero po kliknięciu "Akceptuję" (bez zgody nic nie trafia do Google). */
 (function () {
-  var GA = 'G-XXXXXXXXXX';       // Google Analytics 4 (strumień enblissed.com) – UZUPEŁNIĆ
+  var GA = 'G-ZRNZ61JLWZ';       // Google Analytics 4 (konto Enblissed, strumień enblissed.com)
   var AW = 'AW-18459692772';
   var LABEL_WA = 'AW-18459692772/U9ztCPz1kc0dEOSdouJE';   // Kontakt WhatsApp (klik)
   var LABEL_TEL = 'AW-18459692772/2YuECP_1kc0dEOSdouJE';  // Kontakt telefon (klik)
