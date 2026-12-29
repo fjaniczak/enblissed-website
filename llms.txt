@@ -15,6 +15,7 @@
 - [Wizytówka Google](https://enblissed.com/wizytowka-google/): how a Google Business Profile is set up, step by step
 - [Pozycjonowanie lokalne](https://enblissed.com/pozycjonowanie-lokalne/): how Google picks the three businesses on the map
 - [Opinie w Google](https://enblissed.com/opinie-google/): how to ask for reviews and what Google forbids
+- [Czy ChatGPT poleca Twoją firmę](https://enblissed.com/chatgpt-poleca-firme/): how to check whether ChatGPT and Gemini name a business, a sample table, how to fix wrong facts
 - [Polskie firmy w Holandii](https://enblissed.com/holandia/): Google profile for Polish companies in the Netherlands
 - [Firmy remontowe](https://enblissed.com/branze/remonty/): measured example from Breda, before and after 4 weeks
 - [Łazienki](https://enblissed.com/branze/lazienki/): bathroom renovation companies, measurements from Den Bosch, Breda and Apeldoorn
