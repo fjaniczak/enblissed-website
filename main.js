@@ -30,7 +30,7 @@
           var p = d.getElementById(x.getAttribute('aria-controls'));
           if (p) {
             p.hidden = !on;
-            if (on) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); }
+            if (on) { var f = p.querySelector('.bars') || p; f.classList.remove('in'); void f.offsetWidth; f.classList.add('in'); }
           }
         });
       });
